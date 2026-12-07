@@ -1,5 +1,7 @@
 # Muhammad Farhan Iqbal — Portfolio
 
+**Live site: https://farhaniqbal.online**
+
 iOS 26/27 liquid-glass portfolio, dark theme, silver and black only.
 Plain static files for GitHub Pages — no frameworks, no build step,
 system fonts only (`-apple-system`, SF Pro style).
@@ -12,9 +14,21 @@ system fonts only (`-apple-system`, SF Pro style).
 - `assets/farhan.jpg` — profile photo, from https://farhaniqbal.online/assets/farhan.jpg
 - `.nojekyll` — tells GitHub Pages to serve files as-is
 
+## Preview locally
+
+No build step is needed — serve the folder with any static server:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000 in a browser. Opening `index.html`
+directly from the file system also works, but serving it over HTTP
+matches how GitHub Pages serves it.
+
 ## Publish on GitHub Pages
 
-1. Create a public repository on GitHub (for example `muhammadfarhaiqbal`)
+1. Create a public repository on GitHub (for example `portfolio`)
    — or use an existing repo.
 2. Upload all files in this folder to the repository root
    (`index.html`, `style.css`, `app.js`, `README.md`, `.nojekyll`,
