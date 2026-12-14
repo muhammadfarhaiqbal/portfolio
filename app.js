@@ -245,3 +245,52 @@
     });
   }
 })();
+
+/* Certificate picture click-to-open fix 2026-12-14
+   - Embedded (data:) certificate pictures cannot be opened by top-level
+     navigation in Chrome/Android, so open them via a blob URL.
+   - If a full-screen overlay (swarm takeover) intercepts the tap, find the
+     certificate link underneath the tap point and open it.
+   - Navigating to #certificates/#internships while the swarm takeover is
+     running reloads without it so the section is fully interactive. */
+;(function () {
+  if (window.__certOpenFix) return;
+  window.__certOpenFix = 1;
+  function openHref(href) {
+    if (!href) return;
+    if (href.indexOf('data:') === 0) {
+      fetch(href).then(function (r) { return r.blob(); }).then(function (b) {
+        window.open(URL.createObjectURL(b), '_blank');
+      }).catch(function () {});
+    } else {
+      window.open(href, '_blank', 'noopener');
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var nav = t && t.closest ? t.closest('a[href="#certificates"],a[href="#internships"]') : null;
+    if (nav && window.__swarmRebuild) {
+      e.preventDefault(); e.stopPropagation();
+      location.href = location.pathname + '?swarm=off' + nav.getAttribute('href');
+      return;
+    }
+    var a = t && t.closest ? t.closest('a.cert-pic,a.cert-verify') : null;
+    if (a) {
+      var href = a.getAttribute('href');
+      if (href && href.indexOf('data:') === 0) {
+        e.preventDefault(); e.stopPropagation(); openHref(href);
+      }
+      return;
+    }
+    if (e.clientX == null || !document.elementsFromPoint) return;
+    var els = document.elementsFromPoint(e.clientX, e.clientY);
+    for (var i = 0; i < els.length; i++) {
+      var link = els[i].closest ? els[i].closest('a.cert-pic,a.cert-verify') : null;
+      if (link) {
+        e.preventDefault(); e.stopPropagation();
+        openHref(link.getAttribute('href'));
+        return;
+      }
+    }
+  }, true);
+})();

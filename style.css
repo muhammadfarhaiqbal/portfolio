@@ -425,3 +425,11 @@ footer { text-align: center; padding: 56px 20px 40px; color: var(--muted); font-
 .cert-pic{display:block;position:relative;z-index:3;pointer-events:auto;cursor:pointer;border-radius:12px;overflow:hidden}
 .cert-pic img{width:100%;height:auto;display:block}
 .cert-verify{position:relative;z-index:3;pointer-events:auto;cursor:pointer;display:inline-block;padding:10px 4px}
+
+/* Certificate click-to-open fix 2026-12-14 */
+.cert-card{position:relative;z-index:5}
+.cert-pic,.cert-verify{position:relative;z-index:6;pointer-events:auto!important;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.cert-pic img{pointer-events:none}
+.spec-modal-overlay{pointer-events:none}
+.spec-modal-overlay.active{pointer-events:auto}
+.cursor-dot,.cursor-ring,.intro-curtain,#webglCanvas,.ambient-fluid,.ambient-marquees,#aurora-canvas,.ambient-canvas-container,#silver-canvas,.ambient{pointer-events:none!important}
