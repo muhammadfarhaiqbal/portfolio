@@ -408,3 +408,16 @@ footer { text-align: center; padding: 56px 20px 40px; color: var(--muted); font-
   .timeline-dot { left: 18px; }
   .btn { padding: 12px 20px; font-size: 14px; }
 }
+
+/* Certificates */
+.cert-group-title { font-size: 22px; letter-spacing: -0.02em; margin: 36px 0 16px; }
+.certs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.cert-card { padding: 24px; display: flex; flex-direction: column; gap: 10px; transition: transform 0.25s ease, border-color 0.25s ease; }
+.cert-card:hover { transform: translateY(-4px); border-color: rgba(232, 232, 236, 0.42); }
+.cert-tag { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; color: var(--silver-dark); }
+.cert-card h3 { font-size: 17px; line-height: 1.35; letter-spacing: -0.02em; flex: 1; }
+.cert-meta { color: var(--muted); font-size: 13px; }
+.cert-verify { color: var(--silver-light); font-size: 14px; font-weight: 700; text-decoration: none; }
+.cert-verify:hover { text-decoration: underline; }
+@media (max-width: 900px) { .certs-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .certs-grid { grid-template-columns: 1fr; } }
